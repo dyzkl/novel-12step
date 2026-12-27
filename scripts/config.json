@@ -1,0 +1,51 @@
+{
+  "_note": "novel-12step 可执行工作流配置。所有阈值与模型均来自 2026-11-29 两轮一手实测结论，可直接修改。",
+  "ollama_api": "http://localhost:11434/api/generate",
+  "models": {
+    "writer": "qwen3:8b",
+    "auditor": "qwen3.5:9b",
+    "reviser": "qwen3:8b",
+    "_evidence": "实测：qwen3:8b AI腔0/4段/349字/18.5s，唯一遵守段落约束；qwen3.5:9b 细腻但10段失控，改任审计员；deepseek-r1:8b think泄漏不宜写手；gemma4:e4b 中文语感最弱。"
+  },
+  "options": {
+    "seed": 42,
+    "temperature": 0.4,
+    "num_predict": 1400,
+    "request_timeout": 360
+  },
+  "thresholds": {
+    "max_chars": 800,
+    "max_paragraphs": 4,
+    "period_only_run": 4,
+    "max_active_foreshadow": 7,
+    "repeat_threshold": 0.6,
+    "derivative_window": 12,
+    "ai_structure": {
+      "min_sentences": 6,
+      "cv_min": 0.25,
+      "para_spread": 10,
+      "metronome_run": 4,
+      "_evidence": "对标 jarvis-write 的 9 类规则 + 4 项句式统计；本实现为提醒级（structure 命令默认返回0），不进入 deterministic_scan 的 findings，故不会触发 run 的自动改写。cv_min=0.25 为句长变异系数下限，低于即判节拍器化。"
+    },
+    "_evidence": "period_only_run=4 是从5放宽后的修正值：原阈值5句漏检了植入4句的病灶，为实测盲区修复项。repeat_threshold=0.6：逐段检测正文前2段的5-gram与上一段重合率，任一段超过即判复述（L2）；2026-12-06实测首段0.72、前200字整体0.42，整体口径漏检，故改逐段。derivative_window=12 对标 sumeru check-derivative.py。"
+  },
+  "opening": {
+    "window_chars": 200,
+    "keywords": ["拦住", "夺", "逼", "拒绝", "撞", "抢", "翻脸", "不许", "挡", "摔", "竟", "居然", "不对劲", "反常", "推", "抓", "跑", "砸", "掀", "扔", "按住", "抽", "踢", "拽"],
+    "_evidence": "§2 第 11 步 P0 前 200 字硬门短清单，作者按题材维护；默认取冲突/反常/具体动作三类高频词面，宁窄勿宽。命中须引用原句、否定语境排除；只对该章第一个场景块（--opening 或任务卡「开篇」）启用，不做全局门禁。"
+  },
+  "blacklist": ["才刚刚开始", "命运的齿轮", "仿佛", "似乎", "不由得", "总之", "然而"],
+  "blacklist_patterns": ["不是.{0,20}而是"],
+  "_blacklist_evidence": "2026-12-06冒烟测试：单词面「不是」误伤角色对白「你爸的旧伤，不是你该知道的。」，2轮自动修订无法消除；改为结构匹配，只抓「不是……而是……」对仗式解释，对白中的自然否定不计命中。",
+  "workflow": {
+    "max_revision_rounds": 2,
+    "daily_mode_uses_model_audit": false,
+    "pinnacle_mode_uses_model_audit": true,
+    "_evidence": "日常连载用五要素+确定性扫描即可；黄金三章/高潮章才加模型审计+修订流水线。"
+  },
+  "prompt_files": {
+    "write": "prompts/write_five_element.txt",
+    "audit": "prompts/audit.txt",
+    "revise": "prompts/revise.txt"
+  }
+}

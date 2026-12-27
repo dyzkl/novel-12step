@@ -1,0 +1,21 @@
+# Local runtime data — never commit manuscripts or state to the public repo
+/小说12步/
+/projects/
+/scripts/projects/
+*.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local model / editor artifacts
+.ollama/
+.vscode/
+.idea/
