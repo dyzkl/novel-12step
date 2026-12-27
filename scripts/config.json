@@ -44,8 +44,8 @@
     "_evidence": "日常连载用五要素+确定性扫描即可；黄金三章/高潮章才加模型审计+修订流水线。"
   },
   "prompt_files": {
-    "write": "prompts/write_five_element.txt",
-    "audit": "prompts/audit.txt",
-    "revise": "prompts/revise.txt"
+    "write": "write_five_element.txt",
+    "audit": "audit.txt",
+    "revise": "revise.txt"
   }
 }

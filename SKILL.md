@@ -13,12 +13,12 @@ examples_en:
   - "Start a 300k-character suspense novel using the 12-step cold start"
   - "Continue chapter 3 scene 1: read the state card first, then wait for my call"
   - "Run selftest to confirm the deterministic gates catch AI tone and spoiler leaks"
-version: 1.0.2
+version: 1.0.3
 author: "符文灵动"
 agent_created: true
 ---
 
-> **脚本路径约定**：下文所有 `novel_flow.py` 命令均指本技能包内的 `scripts/novel_flow.py`（`<技能安装目录>` 为实际路径）。以工作区根目录为当前目录运行；脚本自带 `config.json` 与 `prompts/`，不依赖外部目录。
+> **脚本路径约定**：下文所有 `novel_flow.py` 命令均指本技能包内的 `scripts/novel_flow.py`（`<技能安装目录>` 为实际路径）。以工作区根目录为当前目录运行；脚本同目录自带 `config.json` 与三份提示词 txt，不依赖外部目录。
 
 # novel-12step · 长篇小说流程控制器
 
@@ -258,7 +258,7 @@ agent_created: true
 
 **技能包内提供的文件**
 - `templates/AI写小说_12步执行工作台.html` — 单文件离线工作台，数据保存在浏览器 localStorage。可直接打开；建议复制到工作区 `小说12步/` 使用。
-- `scripts/novel_flow.py` — 本地 CLI（18 个子命令）；`scripts/config.json` 与 `scripts/prompts/` 跟随脚本。
+- `scripts/novel_flow.py` — 本地 CLI（18 个子命令）；`scripts/config.json`、`scripts/audit.txt`、`scripts/revise.txt`、`scripts/write_five_element.txt` 跟随脚本（平台要求两级目录，因此提示词直接放在 `scripts/` 下）。
 - `references/benchmark.md` — 外部对标与模型实测留档，不在默认流程中读取。
 
 **运行时生成的文件（工作区数据根内）**

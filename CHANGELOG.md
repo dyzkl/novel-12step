@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.3 — 2026-12-27
+
+- **修复 WorkBuddy 平台解析失败（目录层级超限）**：平台实测只支持「根目录/二级目录/文件」，`scripts/prompts/*.txt` 的三级路径被拒。将三份提示词上移为 `scripts/audit.txt`、`scripts/revise.txt`、`scripts/write_five_element.txt`，并更新 `scripts/config.json.prompt_files` 为同目录文件名；提示词内容、脚本逻辑不变。
+- 其余功能同 v1.0.2（其作者/版权元数据已按开发者公开昵称「符文灵动」对齐）。`version` 升至 `1.0.3`。
+
 ## v1.0.2 — 2026-12-27
 
 - **上架前元数据对齐**：WorkBuddy 开发者公开昵称为「符文灵动」；`SKILL.md` 的 `author` 由 `dengy` 改为 `符文灵动`，`LICENSE` 版权行与 README 许可声明同步。`version` 升至 `1.0.2`。

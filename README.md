@@ -1,4 +1,4 @@
-# 长篇小说 12 步流程控制器 · novel-12step v1.0.2
+# 长篇小说 12 步流程控制器 · novel-12step v1.0.3
 
 > 仓库：[github.com/dyzkl/novel-12step](https://github.com/dyzkl/novel-12step) · 许可证：MIT
 
@@ -95,7 +95,7 @@ novel-12step/
 ├── references/benchmark.md     # 外部对标与模型实测留档，默认不读
 ├── scripts/novel_flow.py       # 18 个子命令（新增 doctor）
 ├── scripts/config.json
-├── scripts/prompts/{audit,revise,write_five_element}.txt
+├── scripts/{audit,revise,write_five_element}.txt   # 提示词直接放在 scripts/，无三级目录
 └── templates/AI写小说_12步执行工作台.html
 ```
 
