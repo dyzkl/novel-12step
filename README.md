@@ -1,4 +1,4 @@
-# 长篇小说 12 步流程控制器 · novel-12step v1.0.1
+# 长篇小说 12 步流程控制器 · novel-12step v1.0.2
 
 > 仓库：[github.com/dyzkl/novel-12step](https://github.com/dyzkl/novel-12step) · 许可证：MIT
 
@@ -108,4 +108,4 @@ novel-12step/
 
 ## 许可证
 
-[MIT License](LICENSE) © 2026 dengy。
+[MIT License](LICENSE) © 2026 符文灵动。

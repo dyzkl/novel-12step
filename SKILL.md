@@ -13,8 +13,8 @@ examples_en:
   - "Start a 300k-character suspense novel using the 12-step cold start"
   - "Continue chapter 3 scene 1: read the state card first, then wait for my call"
   - "Run selftest to confirm the deterministic gates catch AI tone and spoiler leaks"
-version: 1.0.1
-author: "dengy"
+version: 1.0.2
+author: "符文灵动"
 agent_created: true
 ---
 
